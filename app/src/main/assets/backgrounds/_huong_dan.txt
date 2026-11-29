@@ -1,0 +1,1 @@
+Copy anh nen (jpg/png/webp) vao thu muc nay. App se chon 1 anh moi ngay (xoay vong theo ngay).
