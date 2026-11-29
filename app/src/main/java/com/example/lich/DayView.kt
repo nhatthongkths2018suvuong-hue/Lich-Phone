@@ -65,7 +65,7 @@ class DayView(ctx: Context) : View(ctx) {
     private val pLunarDay = paint(118f, Color.WHITE, shadow = true)
     private val pLunarMonth = paint(60f, Color.parseColor("#B9E01F"), shadow = true)
     private val pHoang = paint(46f, Color.WHITE, bold = false, shadow = true)
-    private val pBtn = paint(46f, Color.WHITE, bold = false, shadow = true)
+    private val pBtn = paint(40f, Color.WHITE, bold = false, shadow = true)
     private val quotePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = 45f
         color = Color.parseColor("#0A0A90")
@@ -173,6 +173,17 @@ class DayView(ctx: Context) : View(ctx) {
             c.drawPaint(Ornament.backgroundGradient(h))
         }
 
+        // Màu theo thứ: CN đỏ, T7 xanh lá, còn lại xanh lam
+        val wd = Lunar.weekday(jd)
+        val dateColor = when (wd) {
+            0 -> Color.parseColor("#E81414")
+            6 -> Color.parseColor("#12C812")
+            else -> Color.parseColor("#1F4FE0")
+        }
+        pMonth.color = dateColor
+        pBig.color = dateColor
+        pWeekday.color = dateColor
+
         // ---- Phần trên (neo mép trên) ----
         c.save()
         c.scale(s, s)
@@ -193,13 +204,13 @@ class DayView(ctx: Context) : View(ctx) {
                 .setAlignment(Layout.Alignment.ALIGN_CENTER)
                 .build()
             c.save()
-            c.translate(40f, 1360f - layout.getLineBaseline(0))
+            c.translate(40f, 1395f - layout.getLineBaseline(0))
             layout.draw(c)
             c.restore()
         }
 
         // Thứ
-        c.drawText(Lunar.WEEKDAYS[Lunar.weekday(jd)], 540f, 1553f, pWeekday)
+        c.drawText(Lunar.WEEKDAYS[wd], 540f, 1583f, pWeekday)
 
         // Panel vàng phía dưới
         c.drawPath(panelPath, goldPanel)
@@ -244,10 +255,16 @@ class DayView(ctx: Context) : View(ctx) {
         c.drawText(Lunar.yearCanChi(lunar.year), 900f, 1936f, pClock)
 
         // Hai nút
-        drawCalendarIcon(c, 410f, 1986f)
-        c.drawText("Lịch tháng", 410f, 2230f, pBtn)
-        drawSwapIcon(c, 680f, 1986f)
-        c.drawText("Đổi ngày", 680f, 2230f, pBtn)
+        c.save()
+        c.translate(410f, 2068f); c.scale(0.62f, 0.62f)
+        drawCalendarIcon(c, 0f, 0f)
+        c.restore()
+        c.drawText("Lịch tháng", 410f, 2192f, pBtn)
+        c.save()
+        c.translate(680f, 2068f); c.scale(0.62f, 0.62f)
+        drawSwapIcon(c, 0f, 0f)
+        c.restore()
+        c.drawText("Đổi ngày", 680f, 2192f, pBtn)
 
         c.restore()
     }
