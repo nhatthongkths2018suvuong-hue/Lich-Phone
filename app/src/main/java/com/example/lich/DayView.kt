@@ -49,7 +49,7 @@ class DayView(ctx: Context) : View(ctx) {
 
     companion object {
         /** Độ nhạt của hình nền: 0 = giữ nguyên, 0.3 = nhạt vừa, 0.6 = rất nhạt, 1 = trắng hoàn toàn */
-        const val BG_FADE = 0.5f
+        const val BG_FADE = 0.65f
     }
 
     private fun paint(size: Float, color: Int, bold: Boolean = true, shadow: Boolean = false) =
