@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="red">#E8140F</color>
+    <color name="navy">#0A0A8C</color>
+    <color name="green">#00D500</color>
+    <color name="blue">#1F1FCF</color>
+    <color name="cyan">#19E6E6</color>
+    <color name="teal">#3FE0D0</color>
+</resources>
