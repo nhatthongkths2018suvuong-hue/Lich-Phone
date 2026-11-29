@@ -47,6 +47,11 @@ class DayView(ctx: Context) : View(ctx) {
     // Chiều cao vùng dưới (tính từ y=82 của ảnh mẫu đến hết thanh dưới cùng)
     private val h0 = 2276f
 
+    companion object {
+        /** Độ nhạt của hình nền: 0 = giữ nguyên, 0.3 = nhạt vừa, 0.6 = rất nhạt, 1 = trắng hoàn toàn */
+        const val BG_FADE = 0.5f
+    }
+
     private fun paint(size: Float, color: Int, bold: Boolean = true, shadow: Boolean = false) =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = size
@@ -169,6 +174,10 @@ class DayView(ctx: Context) : View(ctx) {
             val dh = b.height * scale
             val dst = RectF((w - dw) / 2, (h - dh) / 2, (w + dw) / 2, (h + dh) / 2)
             c.drawBitmap(b, null, dst, null)
+            // Phủ lớp trắng mờ để hình nền nhạt đi, dễ đọc chữ hơn
+            fillPaint.shader = null
+            fillPaint.color = Color.argb((BG_FADE * 255).toInt(), 255, 255, 255)
+            c.drawRect(0f, 0f, w, h, fillPaint)
         } else {
             c.drawPaint(Ornament.backgroundGradient(h))
         }
